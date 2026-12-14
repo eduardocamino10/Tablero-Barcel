@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero Barcel - Power BI</title>
+</head>
+<body style="margin: 0; padding: 0; height: 100%; overflow: hidden;">
+    <div id="powerbiContainer" style="width: 100%; height: calc(100vh - 64px); min-height: 500px; background-color: #f4f5f7;">
+        <iframe
+            id="powerbiFrame"
+            title="Tablero Barcel"
+            width="1140"
+            height="541.25"
+            style="display: block; width: 100%; height: 100%; border: 0;"
+            src="https://app.powerbi.com/reportEmbed?reportId=4ea26cc3-f6e0-4c88-a8f4-0489724eb881&autoAuth=true&ctid=1a2e4f7e-1a62-4fce-96ce-a76cfaf62937"
+            frameborder="0"
+            allowFullScreen="true">
+        </iframe>
+    </div>
+
+    <script>
+        geotab.addin.tableroBarcel = function () {
+            "use strict";
+
+            return {
+                initialize: function (api, state, callback) {
+                    if (typeof callback === "function") {
+                        callback();
+                    }
+                },
+                focus: function (api, state) {
+                    var frame = document.getElementById("powerbiFrame");
+                    if (frame && !frame.getAttribute("src")) {
+                        frame.setAttribute(
+                            "src",
+                            "https://app.powerbi.com/reportEmbed?reportId=4ea26cc3-f6e0-4c88-a8f4-0489724eb881&autoAuth=true&ctid=1a2e4f7e-1a62-4fce-96ce-a76cfaf62937"
+                        );
+                    }
+                },
+                blur: function (api, state) {
+                }
+            };
+        };
+    </script>
+</body>
+</html>
